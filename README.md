@@ -412,3 +412,276 @@
 └──────────────────────────────────────────────────────────────────────────┘
 
 ================================================================================
+
+# 本机 Skills 说明（待并入 northkd/skills README）
+
+> 本文档整理本机（`~/.claude/skills/` + `~/.skillshub/` + 插件市场）已安装、但**尚未被现有 README 第 1-5 章覆盖**的 skill，作为可追加到 README 的新章节（从第 6 章起）。
+>
+> 已在现有 README 中记录、此处不重复的内容：
+> - 第 2 章 ARIS 研究流程 Skills（89 个，本机 `~/.claude/skills/` 下的 67 个主线 skill + `skills-codex/` 68 个 Codex 镜像 + `skills-codex-claude-review/`(8) / `skills-codex-gemini-review/`(15) 两个审稿覆盖层）
+>   - 来源：https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep （用户 fork：https://github.com/northkd/aris-codex-skills ）
+> - 第 4 章 文档格式 Skills（docx / pdf / pptx / xlsx，ARIS 版）
+>
+> 体例沿用现有 README：大合集按项目计并给出分组，独立 skill 逐条给出一句话描述；每章首行 `来源：` 给出 GitHub 地址（同一来源只写一个）。
+>
+> 注：oh-my-codex（Yeachan-Heo/oh-my-codex）相关的 16 个 skill 已从本机移除，本文档不再收录。
+
+---
+
+6、MatClaw 材料计算技能库（新增，241 个：1 入口 + 240 workflow，44 分组）
+────────────────────────────────────────────────────────────
+  来源：https://github.com/DingyangLyu/MatClaw
+
+  · matclaw-materials:  材料科学计算技能库入口，240 个自包含 workflow（提取自 MatClaw agent 容器），覆盖 DFT/QE、MD/LAMMPS、吸附/RASPA3、MLIP/MACE、声子、缺陷、表面、催化、电池、光谱、相图等；运行时按需检查主机环境（QE 7.5/LAMMPS/RASPA3/MACE/CHGNet/SevenNet/MatGL/pymatgen/ASE/phonopy 等）
+
+  6.1  分组一览（44 个分组及若干独立工具，按主题排列）
+
+      · 2d-materials:  二维材料（带边/层操作/堆叠能/真空层调整）
+      · advanced-electronic:  高级电子结构方法（GW/Hubbard-U/SOC/拓扑不变量/vdW）
+      · alloy-disorder:  合金无序建模（cluster-expansion/SQS 生成）
+      · band-advanced:  高级能带（3D 能带/能带反折叠/杂化 DFT 能带）
+      · battery-electrode:  电池电极分析（嵌入电压/离子扩散）
+      · biomolecular-md:  生物分子动力学（OpenMM 模拟）
+      · bonding-analysis:  成键分析（Bader/电荷密度/ELF/COHP 等 10 项)
+      · catalysis-electrochem:  催化与电化学（带中心/NEB/隐式溶剂/反应动力学等 6 项）
+      · catalyst-screening:  催化剂筛选（d 带中心/过电位/标度关系）
+      · code-interfaces:  代码接口与转换（BoltzTraP/IFC/phonopy/QE 转换/Wannier90）
+      · deepchem:  分子深度学习（ADMET/毒性预测/MoleculeNet 基准）
+      · defects-reactions:  缺陷与反应（13 项：ART/吸附/构型坐标/缺陷热力学/迁移势垒等）
+      · dft-corrections:  DFT 修正（Hubbard-U/SOC/vdW 校正）
+      · electron-phonon:  电声耦合性质（形变势/电子输运/电声耦合/超导）
+      · electronic-structure:  电子结构计算（8 项：能带/收敛测试/DOS/IPR/投影等）
+      · fermi-surface:  费米面计算（2D/3D/投影费米面）
+      · ferroelectric:  铁电性质（Born 有效电荷/介电张量/翻转/压电/极化）
+      · general-tools:  通用研究工具索引（文献检索/绘图/文档/数据分析/符号数学）
+      · high-throughput:  高通量计算工作流（8 项：批量计算/筛选/收敛自动化等）
+      · interface:  界面与缺陷结构（晶界/异质结）
+      · kpath-utilities:  K 路径工具（1D/2D/体相/CP2K/phonopy）
+      · magnetic-properties:  磁性质（磁各向异性/磁有序/自旋极化）
+      · materials-compute:  材料计算环境参考与索引（运行任何材料计算前先读）
+      · materials-databases:  材料数据库（2D 半导体/Materials Project 查询）
+      · mechanical-properties:  力学性质（弹性常数/能量应变/状态方程/应力应变）
+      · mlip-guide:  机器学习原子间势（MACE/验证/torchsim/通用 MLIP）
+      · molecular-qchem:  分子量子化学（Gaussian 工作流）
+      · monte-carlo:  蒙特卡洛模拟（吸附等温线/气体吸附分离/GCMC/孔分析）
+      · optical-properties:  光学性质（吸收谱/介电函数/联合 DOS/光导/SLME/跃迁偶极）
+      · phase-diagram:  相图（凸包/Pourbaix 图）
+      · phase-transition:  相变（非晶/熔点共存/metadynamics/有序参数/相图）
+      · piezoelectric:  压电性质（压电张量）
+      · potential-analysis:  势分析（宏观平均/平面平均/功函数）
+      · rdkit:  化学信息学（SMILES/描述符/指纹/子结构搜索）
+      · semiconductor-kit:  半导体工具包（有效质量/带隙/费米速度）
+      · spectroscopy:  光谱模拟（Raman-IR/XAS-XANES）
+      · spin-texture:  自旋结构（2D/3D 自旋结构）
+      · structure-models:  高级结构模型（8 项：合金/缺陷/异质结/摩尔/纳米线/量子点等）
+      · structure-tools:  结构工具（8 项：高级优化/格式转换/输入生成/结构编辑/匹配等）
+      · surface-energy:  表面能计算（表面能/Wulff 构造）
+      · thermal-properties:  热性质（13 项：非谐/键分布/自由能/Gruneisen/MD 轨迹等）
+      · thermoconductivity:  热导率（晶格热导）
+      · topological:  拓扑性质（Berry 曲率/Z2 不变量）
+      · transport-properties:  输运性质（Boltzmann 输运/k 点输运）
+      · wannier-functions:  Wannier 函数（Wannier90 工作流）
+      · wavefunction-analysis:  波函数分析（实空间波函数/宇称）
+
+  6.2  MatClaw 内附通用科学工具（位于 library/general-tools 等，非材料专用）
+
+      · matplotlib:  底层绑图库，完全自定义控制，导出 PNG/PDF/SVG
+      · seaborn:  统计可视化，箱线/小提琴/配对/热力图，pandas 集成
+      · plotly:  交互式可视化，悬停/缩放/web 嵌入图表
+      · sympy:  符号数学，代数/微积分/方程求解/LaTeX 生成
+      · scientific-visualization:  出版级多面板图/不确定性/色盲审查/期刊导出
+      · scientific-writing:  科学写作，整段成文（非要点），两阶段流程
+      · exploratory-data-analysis:  200+ 格式科学数据 EDA，缺失值/异常值/泄露审计
+      · statistical-analysis:  引导式统计分析，检验选择/假设检查/效应量/APA 报告
+      · citation-management:  引用管理，Scholar/PubMed 检索/元数据/BibTeX
+      · latex-posters:  LaTeX 海报（beamerposter/tikzposter/baposter）
+      · arxiv-database:  arXiv Atom API 预印本检索
+      · openalex-database:  OpenAlex 学术文献查询与分析
+      · paper-fetcher:  按 DOI 从 Sci-Hub 抓取论文 PDF
+      · scihub-paper-downloader:  按 DOI 获取 Sci-Hub PDF 链接
+      · agent-browser:  通用网页浏览（研究/阅读/填表/截图/数据提取/测试）
+      · firecrawl-web:  网页抓取/截图/结构化数据/搜索/文档爬取
+      · molecular-dynamics:  分子动力学模拟（OpenMM + MDAnalysis）
+
+7、通用软件开发与工程技能（15 个）
+────────────────────────────────────────────────────────────
+  来源：https://github.com/obra/superpowers （14 个 superpowers skill）
+        https://github.com/openai/codex-plugin-cc （gpt-5-4-prompting）
+
+  · brainstorming:  创意工作前的强制探索技能，理清需求与方案后再动手
+  · writing-plans:  多步任务动代码前，把规格/需求写成实现计划
+  · executing-plans:  在独立会话中执行已写好的实现计划，带审查检查点
+  · subagent-driven-development:  当前会话内用子 agent 执行含独立任务的实现计划
+  · dispatching-parallel-agents:  2+ 个无依赖独立任务时并行派发子 agent
+  · test-driven-development:  实现任何功能/修 bug 前，先写测试
+  · systematic-debugging:  遇到 bug/测试失败/异常行为，在提方案前先系统排查
+  · requesting-code-review:  完成任务/重大功能/合并前，主动请求审查
+  · receiving-code-review:  收到审查反馈后、动手改之前先评估反馈合理性
+  · finishing-a-development-branch:  实现完成且测试通过后，决定如何收尾合并
+  · using-git-worktrees:  开需隔离的特性工作或执行计划前，先建 git worktree
+  · verification-before-completion:  声明"完成/修好/通过"前，强制跑验证命令
+  · writing-skills:  创建/编辑/校验 skill
+  · using-superpowers:  会话起始技能，建立 skill 发现与调用规范
+  · gpt-5-4-prompting:  Codex/GPT-5.4 提示词编写内部指南（编码/审查/诊断/研究）（codex 插件）
+
+8、多 Agent 与 Codex 协作（3 个）
+────────────────────────────────────────────────────────────
+  来源：https://github.com/openai/codex-plugin-cc （codex-cli-runtime/codex-result-handling）
+        https://github.com/harrymunro/nelson （nelson）
+
+  · codex-cli-runtime:  从 Claude Code 调用 codex-companion 运行时的内部契约（codex 插件）
+  · codex-result-handling:  把 Codex 辅助输出呈现给用户的内部规范（codex 插件）
+  · nelson:  多 agent 任务编排，皇家海军中队隐喻（任务规划->并行->收尾）（nelson）
+
+9、CatGo 计算材料高通量 campaign（4 个）
+────────────────────────────────────────────────────────────
+  来源：https://github.com/Hello-QM/catgo-LRG
+
+  · catgo-campaign:  CatGo 文件优先 md 编排"campaign"，多步/高通量计算材料研究（如 SAA HER 筛选）
+  · catgo-campaign-conventions:  CatGo md 编排 campaign 的编写规范（渐进式 markdown、README+INDEX、日志）
+  · catgo-campaign-loop:  运行与恢复 CatGo md 编排轮询循环，每轮委派子 agent、强制收敛验证
+  · catgo-gibbs-pipeline:  用 VASP 计算吸附/反应 Gibbs 自由能、自由能图、电化学过电位（HER/ORR/OER/CO2RR/NRR）
+
+10、Na 离子电池文献与数据管线（4 个）
+────────────────────────────────────────────────────────────
+  来源：自建（northkd；na-ion-browser-cif 软链自 ~/.skillshub/）
+
+  · na-ion-select:  批量 Na 离子文献筛选，一个主 agent + 窄域语义 worker，字段只问一次
+  · na-ion-select-ulw:  同上，每篇额外强制 ulw-loop 首遍处理
+  · na-ion-miner:  从 PDF 转换的本地 markdown/json 提取、校验、发布 Na 快离子导体论文数据
+  · na-ion-browser-cif:  浏览/查询 Na 离子导体 CIF 结构（软链至 ~/.skillshub/）
+
+11、论文获取与下载（6 个）
+────────────────────────────────────────────────────────────
+  来源：https://github.com/VoltAgent/awesome-openclaw-skills （openclaw 两项）
+        https://github.com/leodongdong/ref-downloader-skill （ref-downloader）
+        https://github.com/northkd/spis-downloader-skill （spis-downloader）
+        sciencedirect-si、weidu-scholar-paper-download 自建（northkd）
+
+  · openclaw-skills-paper-fetcher (paper-fetcher):  按 DOI 从 Sci-Hub 下载论文 PDF，命名存入 research/papers/
+  · openclaw-skills-scihub-paper-downloader (scihub-paper-downloader):  按 DOI 获取 Sci-Hub PDF 链接
+  · ref-downloader:  批量下载一篇论文的全部参考文献
+  · spis-downloader:  经 SPIS 搜索/请求/下载论文
+  · weidu-scholar-paper-download:  经纬度学术资源在线 / Weidu Scholar / HNLAT SPIS 查找、下载或请求论文（自建 northkd）
+  · sciencedirect-si:  无需全文权限，下载 ScienceDirect 文章的补充材料（SI/支持材料）（自建 northkd）
+
+12、浏览器与网页自动化（3 个）
+────────────────────────────────────────────────────────────
+  来源：https://github.com/lackeyjb/playwright-skill （playwright/playwright-cli）
+        https://github.com/bexgboost/firecrawl-claude-code-skill （firecrawl）
+
+  · playwright:  从终端自动化真实浏览器（导航/填表/快照/截图/数据提取/UI 测试）
+  · playwright-cli:  浏览器交互自动化、网页测试与 Playwright 测试用例
+  · firecrawl (firecrawl-web):  网页内容抓取/截图/结构化数据/搜索/文档站点爬取
+
+13、文档处理与可视化（补充第 4 章之外，4 项）
+────────────────────────────────────────────────────────────
+  来源：https://github.com/appautomaton/document-SKILLs （document-SKILLs）
+        https://github.com/Nebutra/MinerU-Skill （mineru；上游 https://github.com/opendatalab/MinerU ；fork https://github.com/northkd/MinerU ）
+        https://github.com/lewislulu/html-ppt-skill （html-ppt）
+        https://github.com/davila7/claude-code-templates （doc）
+
+  注：render-html / mermaid-diagram / figure-spec / pixel-art 已属 ARIS（见第 2.7 章），此处不重复。
+
+  · document-SKILLs（合集，4 个）:  docx / pdf / pptx / xlsx 文档创建/编辑/分析，侧重科学计算场景
+  · doc:  .docx 文档读写/创建/编辑，格式与版式保真（davila7/claude-code-templates）
+  · mineru:  MinerU 将 PDF 转结构化 Markdown + JSON（含公式 LaTeX、图片、表格、版面坐标）
+  · html-ppt:  HTML PPT Studio，基于模板生成多风格/布局/动画的静态 HTML 演示文稿
+
+14、规划与记忆（5 个）
+────────────────────────────────────────────────────────────
+  来源：https://github.com/OthmanAdi/planning-with-files （planning-with-files ×3）
+        https://github.com/SpillwaveSolutions/project-memory （project-memory）
+        https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep （interview-cheatsheet，属 ARIS）
+
+  · planning-with-files:  Manus 风格文件式规划，task_plan.md/findings.md/progress.md，支持 /clear 后会话恢复
+  · planning-with-files-zh:  planning-with-files 简体中文版
+  · planning-with-files-zht:  planning-with-files 繁体中文版
+  · project-memory:  在 docs/project_notes/ 维护结构化项目记忆（bug+解法/架构决策/关键事实）
+  · interview-cheatsheet:  针对特定 ML/LLM 主题生成长篇中文面试速查表（公式推导+从零 PyTorch 代码）（ARIS）
+
+15、Token 优化与验证工具（6 个）
+────────────────────────────────────────────────────────────
+  来源：https://github.com/alexgreensh/token-optimizer （token-optimizer/coach/dashboard）
+        https://github.com/opslane/opslane （verify/verify-setup）
+        https://github.com/vercel-labs/skills （find-skills，`npx skills` CLI 自带，生态站 https://skills.sh/ ）
+
+  · token-optimizer:  审计 Claude Code 配置，定位 25-38% 上下文去哪了并修复（ghost tokens）
+  · token-coach:  上下文窗口教练，token 高效项目/多 agent/技能架构主动建议
+  · token-dashboard:  打开 Token Optimizer 仪表盘，采集会话数据并浏览器打开
+  · verify:  本地按规格验收标准验证前端改动，用 claude -p + OAuth，无额外 API 费（opslane/opslane）
+  · verify-setup:  /verify 的一次性鉴权设置，从真实浏览器导入 cookie（opslane/opslane）
+  · find-skills:  用户问"怎么做 X/有没有 X 技能"时，发现并安装 agent skill（vercel-labs/skills）
+
+16、元工具（1 个）
+────────────────────────────────────────────────────────────
+  来源：https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep （meta-apply，与 ARIS meta-optimize 配对）
+
+  注：meta-optimize / feishu-notify / system-profile 均已属 ARIS（见第 2 章），此处不重复。
+
+  · meta-apply:  特权落地器，仅本技能可改技能库（LANDS 已批准的 meta-optimize / 语料审计补丁）
+
+17、插件市场安装（~/.claude/plugins/，7 个插件）
+────────────────────────────────────────────────────────────
+  来源：https://github.com/anthropics/claude-plugins-official （superpowers / ralph-loop / skill-creator / typescript-lsp）
+        https://github.com/OthmanAdi/planning-with-files （planning-with-files）
+        https://github.com/openai/codex-plugin-cc （codex）
+        https://github.com/jarrodwatts/claude-hud （claude-hud）
+
+  · superpowers (claude-plugins-official, v6.0.3):  提供第 7 章 14 个 superpowers skill（上游 https://github.com/obra/superpowers ）
+  · planning-with-files (OthmanAdi, v2.23.0):  提供第 14 章 planning-with-files 及 zh/zht 变体
+  · ralph-loop (claude-plugins-official):  循环执行能力插件（原 oh-my-codex 的 ralph skill 已移除）
+  · codex (openai/codex-plugin-cc, v1.0.2):  提供 codex-cli-runtime / codex-result-handling / gpt-5-4-prompting
+  · skill-creator (claude-plugins-official):  提供 skill-creator（软链至 ~/.skillshub/；亦见 https://github.com/anthropics/skills ）
+  · typescript-lsp (claude-plugins-official):  TypeScript LSP（非 skill）
+  · claude-hud (jarrodwatts, v0.0.11):  UI 覆盖层（非 skill）
+
+18、按来源汇总
+────────────────────────────────────────────────────────────
+
+  · MatClaw 材料计算库:            241（1 入口 + 240 workflow，44 分组）
+  · ARIS 研究流程框架:             67 主线 + 68 Codex 镜像 + 8/15 审稿覆盖层（已在第 2 章）
+  · 通用开发工程（superpowers 等）: 15（第 7 章）
+  · 多 Agent / Codex 协作:         3（第 8 章）
+  · CatGo:                         4（第 9 章）
+  · Na 离子电池:                   4（第 10 章，自建）
+  · 论文获取下载:                  6（第 11 章）
+  · 浏览器自动化:                  3（第 12 章）
+  · 文档处理可视化:                4 项 / 7 个（第 13 章，document-SKILLs 含 4）
+  · 规划与记忆:                    5（第 14 章）
+  · Token/验证工具:                6（第 15 章）
+  · 元工具:                        1（第 16 章）
+
+  注：本机 `~/.skillshub/` 为跨 agent 统一技能仓库（约 145 项），其中 mineru / na-ion-browser-cif / skill-creator 以软链接入 `~/.claude/skills/`，其余为各 agent 目录的副本，待逐步改为软链以实现单一来源同步。
+
+19、来源索引（每个来源一个 GitHub 地址）
+────────────────────────────────────────────────────────────
+
+  仓库                                      地址                                                            覆盖范围
+  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  wanshuiyin/Auto-claude-code-research-in-sleep  https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep  ARIS 67 主线 + codex 镜像 + 审稿覆盖层 + meta-apply + interview-cheatsheet（fork: northkd/aris-codex-skills）
+  DingyangLyu/MatClaw                       https://github.com/DingyangLyu/MatClaw                           MatClaw 241（§6）
+  obra/superpowers                          https://github.com/obra/superpowers                              superpowers 14（§7）
+  openai/codex-plugin-cc                    https://github.com/openai/codex-plugin-cc                        codex-cli-runtime/codex-result-handling/gpt-5-4-prompting
+  OthmanAdi/planning-with-files             https://github.com/OthmanAdi/planning-with-files                 planning-with-files ×3（§14）
+  appautomaton/document-SKILLs              https://github.com/appautomaton/document-SKILLs                  document-SKILLs（docx/pdf/pptx/xlsx，§13）
+  davila7/claude-code-templates             https://github.com/davila7/claude-code-templates                  doc（§13）
+  alexgreensh/token-optimizer               https://github.com/alexgreensh/token-optimizer                   token-optimizer/coach/dashboard（§15）
+  harrymunro/nelson                         https://github.com/harrymunro/nelson                             nelson（§8）
+  lackeyjb/playwright-skill                 https://github.com/lackeyjb/playwright-skill                     playwright/playwright-cli（§12）
+  bexgboost/firecrawl-claude-code-skill     https://github.com/bexgboost/firecrawl-claude-code-skill         firecrawl（§12）
+  lewislulu/html-ppt-skill                  https://github.com/lewislulu/html-ppt-skill                      html-ppt（§13）
+  SpillwaveSolutions/project-memory         https://github.com/SpillwaveSolutions/project-memory             project-memory（§14）
+  Nebutra/MinerU-Skill                      https://github.com/Nebutra/MinerU-Skill                          mineru（上游 opendatalab/MinerU；fork northkd/MinerU）
+  Hello-QM/catgo-LRG                        https://github.com/Hello-QM/catgo-LRG                            catgo ×4（§9）
+  VoltAgent/awesome-openclaw-skills         https://github.com/VoltAgent/awesome-openclaw-skills             openclaw paper-fetcher/scihub-paper-downloader（§11）
+  leodongdong/ref-downloader-skill          https://github.com/leodongdong/ref-downloader-skill              ref-downloader（§11）
+  northkd/spis-downloader-skill             https://github.com/northkd/spis-downloader-skill                 spis-downloader（§11）
+  opslane/opslane                           https://github.com/opslane/opslane                               verify/verify-setup（§15）
+  vercel-labs/skills                        https://github.com/vercel-labs/skills                            find-skills（§15，`npx skills` CLI 自带，生态站 https://skills.sh/ ）
+  anthropics/claude-plugins-official        https://github.com/anthropics/claude-plugins-official            ralph-loop/skill-creator/typescript-lsp 插件（§17）
+  anthropics/skills                         https://github.com/anthropics/skills                             skill-creator 等官方 skill（参考）
+  jarrodwatts/claude-hud                    https://github.com/jarrodwatts/claude-hud                        claude-hud 插件（§17）
+  自建（northkd）                           --                                                              na-ion ×4（§10）、sciencedirect-si（§11）、spis-downloader（§11）、weidu-scholar-paper-download（§11）
+
+================================================================================
